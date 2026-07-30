@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-light-blue: #D8EBF5; /* Main light blue background */
+            --card-cream: #FFFDF9;      /* Warm cream for text cards */
+            --accent-blue: #7FB3D5;    /* Border and button accents */
+            --chip-blue: #C2E0F0;      /* Chip background */
+            --text-dark: #2C3E50;
+            --text-muted: #566573;
+            --rose-accent: #E08283;
+            --shadow-soft: 0 10px 30px rgba(44, 62, 80, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-light-blue);
+            color: var(--text-dark);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Continuous Floating Hearts Background */
+        .heart-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            color: var(--rose-accent);
+            opacity: 0.6;
+            font-size: 20px;
+            animation: floatUp 8s infinite linear;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-105vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Container */
+        .wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+        }
+
+        header .tag {
+            background: #BEE3F8;
+            color: #2B6CB0;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+            border: 1px solid var(--accent-blue);
+        }
+
+        header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.8rem;
+            color: #1A365D;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Nicknames Banner */
+        .nicknames-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 30px 0 50px;
+        }
+
+        .nickname-chip {
+            background: #FFFFFF;
+            border: 2px solid var(--accent-blue);
+            color: #2B6CB0;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+            transition: transform 0.3s ease;
+        }
+
+        .nickname-chip:hover {
+            transform: translateY(-3deg) scale(1.05);
+            background: #EBF8FF;
+        }
+
+        /* Story Cards */
+        .section-title {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            margin: 50px 0 30px;
+            color: #1A365D;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .story-card {
+            background: var(--card-cream);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(127, 179, 213, 0.4);
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.3s ease;
+        }
+
+        .story-card:hover {
+            transform: translateY(-5deg);
+        }
+
+        .story-card h3 {
+            font-size: 1.2rem;
+            color: #2B6CB0;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .story-card p {
+            font-size: 0.98rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        /* Inside Joke Teasers */
+        .jokes-box {
+            background: #EBF8FF;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 60px;
+            border: 2px dashed var(--accent-blue);
+        }
+
+        .jokes-box p {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #2C3E50;
+            margin-bottom: 15px;
+        }
+
+        .joke-quote {
+            font-style: italic;
+            color: var(--rose-accent);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin: 8px 0;
+        }
+
+        /* Photo Gallery (Polaroid Style) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .polaroid {
+            background: #FFFFFF;
+            padding: 15px 15px 25px 15px;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .polaroid:nth-child(odd) { transform: rotate(-2deg); }
+        .polaroid:nth-child(even) { transform: rotate(2deg); }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.05);
+            z-index: 2;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 4px;
+            background-color: #EBF8FF;
+        }
+
+        .polaroid .caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            margin-top: 12px;
+            color: var(--text-dark);
+        }
+
+        /* Interactive Slideshow Styles */
+        .slideshow-container {
+            max-width: 650px;
+            position: relative;
+            margin: 0 auto 60px;
+            background: var(--card-cream);
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px solid var(--accent-blue);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .slide-frame {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #EBF8FF;
+        }
+
+        .slide-img {
+            display: none;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0.4; transform: scale(1.02); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Navigation Arrows */
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 12px 18px;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            transition: 0.3s ease;
+            border-radius: 50%;
+            user-select: none;
+            background-color: rgba(44, 62, 80, 0.4);
+            border: none;
+            z-index: 3;
+        }
+
+        .prev { left: 30px; }
+        .next { right: 30px; }
+
+        .prev:hover, .next:hover {
+            background-color: rgba(44, 62, 80, 0.8);
+        }
+
+        /* Slide Caption & Dots */
+        .slide-caption {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            color: #1A365D;
+            margin-top: 15px;
+        }
+
+        .dots-container {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .dot {
+            cursor: pointer;
+            height: 12px;
+            width: 12px;
+            margin: 0 4px;
+            background-color: #BEE3F8;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .dot.active, .dot:hover {
+            background-color: var(--accent-blue);
+            transform: scale(1.2);
+        }
+
+        /* Main Love Paragraph Card */
+        .letter-container {
+            background: var(--card-cream);
+            border: 2px solid var(--accent-blue);
+            border-radius: 24px;
+            padding: 45px;
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .letter-container h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2rem;
+            color: #1A365D;
+            margin-bottom: 25px;
+        }
+
+        .letter-body {
+            font-size: 1.1rem;
+            line-height: 1.95;
+            color: #4A5568;
+            text-align: left;
+        }
+
+        .letter-body p {
+            margin-bottom: 20px;
+        }
+
+        .letter-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 2.8rem; }
+            .letter-container { padding: 25px; }
+            .letter-body { font-size: 1rem; line-height: 1.8; }
+            .slide-frame { height: 280px; }
+            .prev { left: 15px; }
+            .next { right: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Background Hearts -->
+    <div class="heart-container" id="heartContainer"></div>
+
+    <div class="wrapper">
+        <header>
+            <span class="tag">Happy Girlfriend's Day! ✨</span>
+            <h1>To My Favorite Person</h1>
+            <p>A tiny corner of the internet built just for you, Gappu.</p>
+        </header>
+
+        <!-- Nicknames Section -->
+        <div class="nicknames-section">
+            <span class="nickname-chip">👑 Shaanvi</span>
+            <span class="nickname-chip">🌸 Gappu</span>
+            <span class="nickname-chip">🧸 Pillu</span>
+            <span class="nickname-chip">✨ The Girl with That Laugh</span>
+            <span class="nickname-chip">💖 My Entire World</span>
+        </div>
+
+        <!-- The Lore Section -->
+        <h2 class="section-title">How It All Started (Our Lore)</h2>
+        <div class="timeline">
+            <div class="story-card">
+                <h3>🎂 That Unforgettable Day</h3>
+                <p>I was having a low day on my ex's birthday—until I saw you. The moment you laughed, my entire mood shifted. I was completely flabbergasted, and honestly, all I could do was wait to get back home just to send you a follow request.</p>
+            </div>
+            <div class="story-card">
+                <h3>💬 The Dumb Cold Reply</h3>
+                <p>Looking back, it was so dumb of me to talk to you so coldly when you first DM'd me! But hey, that's just part of our lore now—a funny start to the best thing that ever happened to me.</p>
+            </div>
+            <div class="story-card">
+                <h3>🌊 We Came A Long Way</h3>
+                <p>From countless inside jokes that we can't even count to every high and low we've faced... there is literally nothing we haven't gone through together, and I wouldn't change a second of it.</p>
+            </div>
+        </div>
+
+        <!-- Inside Joke Wall -->
+        <div class="jokes-box">
+            <p>A few iconic things I will never let you live down... 😂</p>
+            <div class="joke-quote">"Tumhare daant nahi hai na?"</div>
+            <div class="joke-quote">"Tum Samarth ki ex ho na?"</div>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 10px;">(Plus 10,000 other inside jokes that are stored in my heart forever.)</p>
+        </div>
+
+        <!-- Photo Gallery -->
+        <h2 class="section-title">When We Were Just Talking</h2>
+        <div class="gallery-grid">
+            <!-- Photo 1 - Favourite -->
+            <div class="polaroid">
+                <img src="https://i.postimg.cc/xCqVhWmT/Whats-App-Image-2026-07-30-at-12-55-47.jpg" alt="Favourite Memory">
+                <div class="caption">My favorite memory 🤍</div>
+            </div>
+            <!-- Photo 2 -->
+            <div class="polaroid">
+                <img src="https://i.postimg.cc/nzMfg6mL/Whats-App-Image-2026-07-30-at-12-55-47-(1).jpg" alt="Memory 2">
+                <div class="caption">The first aesthetic pics ✨</div>
+            </div>
+            <!-- Photo 3 -->
+            <div class="polaroid">
+                <img src="https://i.postimg.cc/V65Pp3tc/Whats-App-Image-2026-07-30-at-12-55-47-(2).jpg" alt="Memory 3">
+                <div class="caption">Making my heart flutter 🌸</div>
+            </div>
+            <!-- Photo 4 -->
+            <div class="polaroid">
+                <img src="https://i.postimg.cc/76brdpzw/Whats-App-Image-2026-07-30-at-12-55-47-(3).jpg" alt="Memory 4">
+                <div class="caption">The start of something new 🧸</div>
+            </div>
+            <!-- Photo 5 -->
+            <div class="polaroid">
+                <img src="https://i.postimg.cc/gJrbQfhd/Whats-App-Image-2026-07-30-at-12-55-48.jpg" alt="Memory 5">
+                <div class="caption">That smile caught me ❤️</div>
+            </div>
+            <!-- Photo 6 -->
+            <div class="polaroid">
+                <img src="https://i.postimg.cc/B6tfkdF3/Whats-App-Image-2026-07-30-at-12-55-48-(1).jpg" alt="Memory 6">
+                <div class="caption">Just perfect 💫</div>
+            </div>
+            <!-- Photo 7 - Funny -->
+            <div class="polaroid">
+                <img src="https://i.postimg.cc/4dnRqr9D/Whats-App-Image-2026-07-30-at-12-55-48-(2).jpg" alt="Funny Pic">
+                <div class="caption">Making me laugh since Day 1 😂</div>
+            </div>
+            <!-- Photo 8 -->
+            <div class="polaroid">
+                <img src="https://i.postimg.cc/GpX1Mc4b/Whats-App-Image-2026-07-30-at-12-55-49.jpg" alt="Memory 8">
+                <div class="caption">Falling for you already 🤍</div>
+            </div>
+            <!-- Photo 9 -->
+            <div class="polaroid">
+                <img src="https://i.postimg.cc/HL6CSprp/Whats-App-Image-2026-07-30-at-12-55-49-(1).jpg" alt="Memory 9">
+                <div class="caption">So much to explore 💖</div>
+            </div>
+            <!-- Photo 10 -->
+            <div class="polaroid">
+                <img src="https://i.postimg.cc/SKgpZynp/Whats-App-Image-2026-07-30-at-12-55-49-(2).jpg" alt="Memory 10">
+                <div class="caption">Forever & Always 🔒</div>
+            </div>
+            <!-- Photo 11 -->
+            <div class="polaroid">
+                <img src="https://i.postimg.cc/hG2qCSXB/Whats-App-Image-2026-07-30-at-12-55-50.jpg" alt="Memory 11">
+                <div class="caption">My world is you 🩵</div>
+            </div>
+        </div>
+
+        <!-- Together Slideshow Section -->
+        <h2 class="section-title">Us, Together 👩‍❤️‍👨</h2>
+        <div class="slideshow-container">
+            <div class="slide-frame">
+                <img class="slide-img" src="https://i.postimg.cc/RZNCJsG3/Whats-App-Image-2026-07-30-at-13-03-47.jpg" alt="Together 1">
+                <img class="slide-img" src="https://i.postimg.cc/0yb5KWZz/Whats-App-Image-2026-07-30-at-13-03-47-(1).jpg" alt="Together 2">
+                <img class="slide-img" src="https://i.postimg.cc/W1hpqWSh/Whats-App-Image-2026-07-30-at-13-03-47-(2).jpg" alt="Together 3">
+                <img class="slide-img" src="https://i.postimg.cc/0yb5KWZr/Whats-App-Image-2026-07-30-at-13-03-48.jpg" alt="Together 4">
+                <img class="slide-img" src="https://i.postimg.cc/Nj5G2Jbj/Whats-App-Image-2026-07-30-at-13-03-48-(1).jpg" alt="Together 5">
+                <img class="slide-img" src="https://i.postimg.cc/zXdXBZwb/Whats-App-Image-2026-07-30-at-13-03-48-(2).jpg" alt="Together 6">
+                <img class="slide-img" src="https://i.postimg.cc/cLr1t9TC/Whats-App-Image-2026-07-30-at-13-03-48-(3).jpg" alt="Together 7">
+                
+                <button class="prev" onclick="moveSlide(-1)">❮</button>
+                <button class="next" onclick="moveSlide(1)">❯</button>
+            </div>
+            
+            <div class="slide-caption">You & Me — Scenes from a film I never want to stop replaying 🤍</div>
+            
+            <div class="dots-container">
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+                <span class="dot" onclick="currentSlide(4)"></span>
+                <span class="dot" onclick="currentSlide(5)"></span>
+                <span class="dot" onclick="currentSlide(6)"></span>
+                <span class="dot" onclick="currentSlide(7)"></span>
+            </div>
+        </div>
+
+        <!-- Love Letter Container -->
+        <div class="letter-container">
+            <h2>For My Heart 💌</h2>
+            <div class="letter-body">
+                <p>Three years ago, I didn't know that peace could look like a person — but then you happened, and somehow it did. I love you in a way that doesn't quite fit into words, in a way that feels almost too big for my own chest to hold — a love that's insane, unreasonable, the kind that doesn't ask permission before it takes over everything. And through all of it, through the hard days that felt like storms and the easy days that felt like sunlight through a window, there's one thing that never once wavered: with you, I have always felt safe. Not just comfortable — safe, like a place I could return to no matter how chaotic the world outside got.</p>
+                
+                <p>I think about us in fragments, like scenes from a film I never want to stop replaying — bunking school on some random afternoon for absolutely no reason except that we wanted to be near each other, sneaking out of our own houses like the world was ours to steal a few hours from, walking home too late at night, unbothered by the dark because you were beside me. I think about the jokes that made no sense to anyone but us, the laughter that came so easily it felt like breathing, the way we could turn even the most ordinary evening into something we'd remember forever. Those weren't just moments. They were the quiet architecture of something I now call home.</p>
+                
+                <p>You've watched me at my messiest and stayed. You've seen me tired, uncertain, unfinished — and somehow you still looked at me like I was someone worth choosing. That kind of love doesn't come around lightly, and I don't intend to treat it that way.</p>
+                
+                <p>I don't want distance, not even the smallest kind. I want to be the one who's there — in the loud moments and the silent ones, in the celebrations and the collapses, steady and unwavering, the one you can lean your whole weight on without fear of falling. I want to be the reason your day gets a little softer, the person who works quietly in the background just to see you smile a little brighter.</p>
+                
+                <p>I don't have life figured out. I don't know what tomorrow holds, or the years after that. But I know this, with a certainty I've never felt about anything else: I love you. Endlessly, foolishly, completely. And in a world full of uncertain things, you are the only thing I've never had to question.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>Made with all my heart, just for you. Happy Girlfriend's Day! 🩵</p>
+        </footer>
+    </div>
+
+    <!-- Scripts for Floating Hearts & Slideshow -->
+    <script>
+        // Floating Hearts Animation
+        function createHeart() {
+            const container = document.getElementById('heartContainer');
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            
+            const symbols = ['🩵', '🤍', '💖', '✨', '🌸'];
+            heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            heart.style.fontSize = (Math.random() * 12 + 16) + 'px';
+            
+            container.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }
+
+        setInterval(createHeart, 450);
+
+        // Slideshow Logic
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        function moveSlide(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function currentSlide(n) {
+            showSlides(slideIndex = n);
+        }
+
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("slide-img");
+            let dots = document.getElementsByClassName("dot");
+            
+            if (n > slides.length) { slideIndex = 1 }
+            if (n < 1) { slideIndex = slides.length }
+            
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+            }
+            for (i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active", "");
+            }
+            
+            slides[slideIndex-1].style.display = "block";  
+            dots[slideIndex-1].className += " active";
+        }
+
+        // Auto-play slideshow every 4 seconds
+        setInterval(() => {
+            moveSlide(1);
+        }, 4000);
+    </script>
+</body>
+</html>
